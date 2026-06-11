@@ -57,22 +57,22 @@ The system is partitioned into four core operational domains:
 ## 📂 Repository Directory Layout
 
 The workspace isolates the central architectural blueprints inside a dedicated backend core tier, completely separated from the visual production client assets:
-
-campus-parking-management-engine/  
-├── backend-core/              # Core Java Architecture & Simulation Tier (Authored by @cdaily1)
-│   ├── Main.java                  # Standalone local test driver and logic verification harness
-│   ├── ParkingLot.java           # Lot entity tracking, permit allocation, and threshold math
-│   └── ParkingLotManager.java    # Dynamic double-delimiter configuration parser string engine
-├── web-production/                # Production Frontend Client Deployment Files (Authored by @Domz12345)
-│   ├── index.html                 # Application portal entryway and login panel UI
-│   ├── signup.html                # User registration form with permit selection UI
-│   ├── dashboard.html             # Real-time parking allocation interactive grid view
-│   ├── style.css                  # Typography variables, custom styles, and responsive layout rules
-│   ├── parking-lot-backend.js     # JavaScript translation of the Java logic constraints
-│   ├── Interaction-For-Website.js # DOM manipulation scripts, form submit listeners, and state hooks
-│   └── 1.png                      # Graphical interface layout asset
-├── .gitignore                     # Git configuration specifying ignored target build artifacts (*.class)
-└── README.md                      # Systems analysis documentation, QA matrices, and team directory
+```text
+campus-parking-management/
+├── backend-core/                      # Java Backend (by @cdaily1)
+│   ├── Main.java                      # Local test driver
+│   ├── ParkingLot.java                # Lot tracking & permit logic
+│   └── ParkingLotManager.java         # Configuration parser engine
+├── web-production/                    # Frontend Files (by @Domz12345)
+│   ├── index.html                     # Login portal UI
+│   ├── signup.html                    # Registration & permit form
+│   ├── dashboard.html                 # Real-time grid view
+│   ├── style.css                      # Custom styles & layout
+│   ├── parking-lot-backend.js         # Frontend logic constraints
+│   ├── Interaction-For-Website.js     # DOM scripts & listeners
+│   └── 1.png                          # UI layout asset
+├── .gitignore                         # Ignores build files (*.class)
+└── README.md                          # Docs & team directory
 
 📝 Systems Engineering & Quality Assurance Documentation
 Derived from the system's official design specifications, the application was engineered under strict software constraints to maintain structural data alignment between backend logic patterns and frontend web wrappers.
