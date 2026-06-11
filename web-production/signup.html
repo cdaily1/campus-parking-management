@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign Up - ERAU Parking App</title>
+  <style>
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: url('1.png') center/cover no-repeat fixed;
+      color: white;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      width: 90vw;
+      max-width: 700px;
+      min-height: 60vh;
+      margin: 50px auto;
+      padding: 40px 40px 32px 40px;
+      border-radius: 10px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: 600;
+      font-size: 1.08rem;
+      text-align: left;
+      width: 100%;
+      color: #00aeff;
+    }
+    input[type=text], input[type=email], input[type=password], input[type=color], select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #00aeff;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      background: transparent;
+      color: white;
+    }
+    /* Make dropdown letters blue */
+    select, select option {
+      color: #00aeff !important;
+      background: transparent;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #0086cc;
+    }
+    button {
+      margin-top: 24px;
+      padding: 12px 20px;
+      background: #00aeff;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.15rem;
+      font-weight: bold;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0086cc;
+    }
+    h2 {
+      font-size: 32px;
+      color: #00aeff;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-content">
+    <div class="card">
+      <h2>Create account</h2>
+      <form id="signupForm">
+        <label for="first">First name</label>
+        <input id="first" name="first" type="text" required>
+
+        <label for="last">Last name</label>
+        <input id="last" name="last" type="text" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+
+        <label for="color">Parking color</label>
+        <select id="color" name="color">
+          <option value="red">Red</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="yellow">Yellow</option>
+        </select>
+
+        <button type="submit">Sign up</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function updateAccountsExportTxt() {
+      var arr = [];
+      try {
+        arr = JSON.parse(localStorage.getItem('signupinfo') || '[]');
+      } catch (e) {}
+      var lines = arr.map(u =>
+        [u.first, u.last, u.email, u.password, u.parkingColor, u.ts].join(',')
+      );
+      var header = 'first,last,email,password,parkingColor,timestamp';
+      var txt = header + '\n' + lines.join('\n');
+      localStorage.setItem('accountsExportTxt', txt);
+    }
+
+    (function(){
+      function read(){
+        try{ return JSON.parse(localStorage.getItem('signupinfo')||'[]'); }catch(e){return []}
+      }
+      function write(arr){ localStorage.setItem('signupinfo', JSON.stringify(arr)); }
+
+      var form = document.getElementById('signupForm');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var first = document.getElementById('first').value.trim();
+        var last = document.getElementById('last').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var password = document.getElementById('password').value;
+        var color = document.getElementById('color').value;
+
+        if(!first || !last || !email || !password){
+          alert('Please fill all required fields');
+          return;
+        }
+
+        var arr = read();
+        arr.push({ first:first, last:last, email:email, password:password, parkingColor:color, ts:(new Date()).toISOString() });
+        write(arr);
+        updateAccountsExportTxt(); // <-- update txt on signup
+        try {
+          var logs = JSON.parse(localStorage.getItem('loginfo')||'[]');
+        } catch(e) { var logs = []; }
+        logs.push({ email: email, password: password, parkingColor: color, ts: (new Date()).toISOString(), source: 'signup' });
+        localStorage.setItem('loginfo', JSON.stringify(logs));
+
+        alert('Sign up saved locally.');
+        form.reset();
+        window.location = 'index.html'; // redirect after signup
+      });
+    })();
+  </script>
+</body>
+</html>

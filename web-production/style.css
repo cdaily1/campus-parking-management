@@ -1,0 +1,208 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Body uses your background so it covers the WHOLE page */
+body {
+  min-height: 100vh;
+  background-image: linear-gradient(
+      to top,
+      rgba(0,0,0,0.5),
+      rgba(0,0,0,0.5)
+    ),
+    url('1.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0,0,0,0.4); /* adds contrast so it's readable */
+}
+
+/* Logo */
+.logo {
+  color: #00aeff;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Menu */
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: #00aeff;
+}
+
+/* Search bar */
+.search {
+  display: flex;
+  align-items: center;
+}
+
+.srch {
+  width: 200px;
+  height: 38px;
+  background: transparent;
+  border: 1px solid #00aeff;
+  color: #fff;
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px 0 0 5px;
+}
+
+.btn {
+  height: 40px;
+  background: #00aeff;
+  border: none;
+  color: white;
+  font-size: 16px;
+  padding: 0 15px;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #0086cc;
+}
+
+/* Main content */
+.content {
+  flex: 1; /* pushes content to fill screen */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.content h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.content h1 span {
+  color: #00aeff;
+}
+
+.content p {
+  font-size: 18px;
+  max-width: 700px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.cn {
+  padding: 12px 25px;
+  border: none;
+  background: #00aeff;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cn:hover {
+  background: #0086cc;
+}
+
+.form {
+    width: 320px;
+    background: rgba(0,0,0,0.8);
+    margin: 50px auto;
+    padding: 30px 25px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+
+.form h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #00aeff;
+    font-weight: bold;
+}
+
+/* Input fields */
+.form input {
+    width: 100%;
+    height: 40px;
+    margin: 12px 0;
+    padding: 8px 12px;
+    border: 1px solid #00aeff;
+    background: transparent;
+    color: white;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.form input:focus {
+    outline: none;
+    border-color: #0086cc;
+}
+
+/* Login Button */
+.btnn {
+    width: 100%;
+    height: 42px;
+    background: #00aeff;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btnn:hover {
+    background: #0086cc;
+}
+
+/* Signup Link */
+.link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.link a {
+    color: #00aeff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+
+

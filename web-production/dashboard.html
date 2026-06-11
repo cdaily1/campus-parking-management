@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Courier New', Courier, monospace;
+      background: url('1.png') center/cover no-repeat fixed;
+      display: flex;
+      flex-direction: column;
+      color: white;
+    }
+    .header {
+      width: 100%;
+      padding: 36px 0 0 48px;
+      box-sizing: border-box;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    .title {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: #00aeff;
+      letter-spacing: 1px;
+      margin-bottom: 0;
+      margin-top: 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0;
+      margin-bottom: 0;
+      min-height: 100vh;
+    }
+    .card {
+      width: 90vw;
+      max-width: 1100px;
+      min-height: 70vh;
+      background: rgba(0,0,0,0.8);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      padding: 48px 48px 36px 48px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      color: white;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    #welcome {
+      font-size: 1.8rem;
+      color: #00aeff;
+      margin-bottom: 24px;
+      font-weight: 600;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    #colorRow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+    #colorBox {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 2px solid #00aeff;
+      background: transparent;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    #colorText {
+      font-weight: 600;
+      color: #00aeff;
+      font-size: 1.1rem;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .return-link {
+      margin-top: 28px;
+      font-size: 1.2rem;
+      color: #00aeff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .return-link:hover {
+      color: #0086cc;
+      text-decoration: underline;
+    }
+    .lots-list {
+      width: 100%;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .lot-card {
+      background: rgba(0,0,0,0.8);
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      padding: 24px 28px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .lot-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .lot-name {
+      font-weight: bold;
+      font-size: 1.22rem;
+      margin-bottom: 2px;
+      color: #00aeff;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .lot-capacity {
+      font-size: 1.05rem;
+      color: #00aeff;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .park-btn {
+      background: #00aeff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 24px;
+      font-weight: bold;
+      font-size: 1.08rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      margin-left: 18px;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .park-btn:hover {
+      background: #0086cc;
+      color: white;
+    }
+    .parked-msg {
+      margin-left: 12px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .bottom-space {
+      display: none;
+    }
+  </style>
+  <script src="parking-lot-backend.js"></script>
+</head>
+<body>
+  <div class="header">
+    <h1 class="title">Dashboard</h1>
+  </div>
+  <div class="main-content">
+    <div class="card">
+      <p id="welcome">Welcome!</p>
+      <div id="colorRow">
+        <div id="colorBox"></div>
+        <span id="colorText"></span>
+      </div>
+      <div id="lotsContainer" class="lots-list"></div>
+      <a class="return-link" href="index.html">Return to home</a>
+      <a class="return-link" href="parking for cec 320 project.png" target="_blank" style="margin-top:18px;display:inline-block;">View parking Map</a>
+    </div>
+  </div>
+  <div class="bottom-space"></div>
+  <script src="parking-lot-data.js"></script>
+  <script>
+    // Helper to get/set current user with parkedLot
+    function getCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem('currentUser') || '{}');
+      } catch (e) { return {}; }
+    }
+    function setCurrentUser(user) {
+      localStorage.setItem('currentUser', JSON.stringify(user));
+    }
+
+    // Read currentUser from localStorage and show their first name and parking color if present
+    try {
+      var cu = getCurrentUser();
+      var users = JSON.parse(localStorage.getItem('signupinfo') || '[]');
+      var user = users.find(u => u.email === cu.email);
+      if (user && user.first) {
+        document.getElementById('welcome').textContent = 'Welcome, ' + user.first + '!';
+        if (user.parkingColor) {
+          var color = user.parkingColor.toLowerCase();
+          var allowed = ['red','blue','green','yellow'];
+          var colorText = 'Your parking color: ' + color.charAt(0).toUpperCase() + color.slice(1);
+          document.getElementById('colorText').textContent = colorText;
+          if (allowed.indexOf(color) !== -1) {
+            document.getElementById('colorBox').style.background = color;
+          } else {
+            document.getElementById('colorBox').style.background = 'transparent';
+          }
+          // Show lots for this color
+          showLots(color);
+        }
+      }
+
+      function showLots(color) {
+        var lots = window.ParkingLotManager.getLotsByPermitType(color.charAt(0).toUpperCase() + color.slice(1));
+        var lotsContainer = document.getElementById('lotsContainer');
+        lotsContainer.innerHTML = '';
+        var cu = getCurrentUser();
+        var parkedLot = cu.parkedLot || null;
+        lots.forEach(function(lot) {
+          var card = document.createElement('div');
+          card.className = 'lot-card';
+          var info = document.createElement('div');
+          info.className = 'lot-info';
+          var name = document.createElement('div');
+          name.className = 'lot-name';
+          name.textContent = lot.name;
+          var cap = document.createElement('div');
+          cap.className = 'lot-capacity';
+          cap.textContent = lot.getOccupiedCount() + ' / ' + lot.capacity + ' spaces';
+          info.appendChild(name);
+          info.appendChild(cap);
+
+          var btn = document.createElement('button');
+          btn.className = 'park-btn';
+
+          if (parkedLot === lot.name) {
+            btn.textContent = 'Unpark';
+            btn.onclick = function() {
+              window.ParkingLotManager.leaveLot(lot.name);
+              cu.parkedLot = null;
+              setCurrentUser(cu);
+              showLots(color);
+            };
+          } else if (parkedLot) {
+            btn.textContent = 'Park Here';
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.title = 'You are already parked in another lot.';
+          } else {
+            btn.textContent = 'Park Here';
+            btn.onclick = function() {
+              var result = window.ParkingLotManager.parkCar(lot.name, color.charAt(0).toUpperCase() + color.slice(1));
+              if (result.success) {
+                cu.parkedLot = lot.name;
+                setCurrentUser(cu);
+                showLots(color);
+              } else {
+                alert(result.message);
+              }
+            };
+          }
+
+          card.appendChild(info);
+          card.appendChild(btn);
+          lotsContainer.appendChild(card);
+        });
+      }
+    } catch (e) { /* ignore JSON errors */ }
+  </script>
+</body>
+</html>
